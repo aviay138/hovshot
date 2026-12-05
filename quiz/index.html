@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>תרגול · חובשות</title><meta name="description" content="מאגר שאלות אמריקאיות לקורס חובשות, לפי נושא, לפי מצגת או על כל החומר.">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/h.css?v=1"><script src="../assets/h.js?v=1"></script>
+<style>
+.qwrap{max-width:780px;margin:0 auto;padding:0 20px 80px}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:20px;margin:24px 0}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 0 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font:500 15px var(--sans);border:2px solid var(--ink);border-radius:99px;padding:7px 15px;background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+select.sel{font:15px var(--sans);width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);margin-bottom:18px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper);margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--cherry);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.q{font-size:22px;line-height:1.4;font-weight:700;margin:4px 0 16px}
+.src{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:99px;padding:1px 9px;margin-bottom:10px;background:var(--blush)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;font:16px/1.5 var(--sans);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .1s}
+.opt:hover:not([disabled]){transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+.opt.ok{background:#c8f0dc;color:#0f3b27}
+.opt.bad{background:#ffc9d1;color:#5a0b1b}
+.opt[disabled]{cursor:default}
+.exp{margin-top:16px;border-radius:14px;padding:12px 16px;border:2px dashed var(--ink);background:var(--soft)}
+.exp b{display:block;font-family:var(--display);font-size:32px;line-height:1;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.score{font-family:var(--display);font-weight:700;font-size:clamp(90px,24vw,180px);line-height:.8;margin:10px 0;color:var(--cherry)}
+.rev{margin-top:14px;display:grid;gap:10px}
+.rev .item{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--paper);font-size:15px}
+.rev .item b{display:block;margin-bottom:4px}
+.rev .ok{color:#1d7a4d;font-weight:700}
+.rev .no{color:var(--cherry);font-weight:700}
+.best{font-family:var(--mono);font-size:12px;color:var(--mute)}
+</style></head>
+<body class="t-cpr">
+<header class="dochead"><div class="wrap"><div class="strip"><span><a href="../">→ חובשות</a></span><span class="r"><button class="themebtn" type="button">☾ כהה</button></span></div>
+<div class="crumb mono">תרגול</div><h1 id="ttl">מאגר שאלות</h1></div></header>
+<main class="qwrap">
+<section id="setup" class="panel">
+  <span class="lbl">על מה מתרגלים?</span>
+  <div class="chips" id="topics"></div>
+  <span class="lbl">מצגת מסוימת (לא חובה)</span>
+  <select class="sel" id="pres"><option value="">כל המצגות בנושא</option></select>
+  <span class="lbl">כמה שאלות?</span>
+  <div class="chips" id="counts"></div>
+  <p class="best" id="pool"></p>
+  <div class="row"><button class="btn dark" id="start" type="button">מתחילות ←</button></div>
+</section>
+<section id="play" class="panel" hidden>
+  <div class="meta"><span id="pos"></span><span id="sc"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <span class="src" id="qsrc"></span>
+  <div class="q" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div id="exp"></div>
+  <div class="row" id="nextrow" hidden><button class="btn dark" id="next" type="button">לשאלה הבאה ←</button><button class="btn" id="quit" type="button">לסיים עכשיו</button></div>
+</section>
+<section id="done" class="panel" hidden>
+  <span class="lbl">התוצאה</span>
+  <div class="score" id="pct"></div>
+  <p id="sum"></p><p class="best" id="bestline"></p>
+  <div class="row"><button class="btn dark" id="again" type="button">עוד סבב</button><button class="btn" id="wrongs" type="button">לתרגל רק את הטעויות</button><button class="btn" id="back" type="button">להגדרות</button></div>
+  <div class="rev" id="rev"></div>
+</section>
+<p class="note">כל השאלות מבוססות רק על מצגות הקורס. התשובות מתערבבות בכל סבב.</p>
+</main>
+<script>
+(function(){
+var TOP={anatomy:'אנטומיה',cpr:'החייאה',trauma:'טראומה',routine:'שגרה',anamnesis:'אנמנזות'};
+var DATA=null, state=null, sel={t:'all',p:'',n:20};
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function pool(){return DATA.q.filter(function(q){return (sel.t==='all'||q.t===sel.t)&&(!sel.p||q.p===sel.p)})}
+function key(){return 'hv-best-'+sel.t+'-'+(sel.p||'')}
+function chips(){
+  var h='<button class="chip" data-t="all">כל החומר</button>';
+  for(var k in TOP)h+='<button class="chip" data-t="'+k+'">'+TOP[k]+'</button>';
+  $('topics').innerHTML=h;
+  [].forEach.call($('topics').children,function(b){b.setAttribute('aria-pressed',b.dataset.t===sel.t);b.onclick=function(){sel.t=b.dataset.t;sel.p='';render()}});
+  var ps=DATA.p.filter(function(p){return sel.t==='all'||p.t===sel.t});
+  $('pres').innerHTML='<option value="">'+(sel.t==='all'?'כל המצגות':'כל המצגות בנושא')+'</option>'+ps.map(function(p){return '<option value="'+p.id+'"'+(p.id===sel.p?' selected':'')+'>'+esc((sel.t==='all'?TOP[p.t]+' · ':'')+p.title)+'</option>'}).join('');
+  $('pres').onchange=function(){sel.p=this.value;if(sel.p){var pp=DATA.p.find(function(x){return x.id===sel.p});sel.t=pp?pp.t:sel.t}render()};
+  var n=pool().length, opts=[10,20,40,0];
+  $('counts').innerHTML=opts.map(function(c){return '<button class="chip" data-n="'+c+'">'+(c?c:'כולן ('+n+')')+'</button>'}).join('');
+  [].forEach.call($('counts').children,function(b){b.setAttribute('aria-pressed',+b.dataset.n===sel.n);b.onclick=function(){sel.n=+b.dataset.n;render()}});
+  var best=store(key());
+  $('pool').textContent=n+' שאלות במאגר הזה'+(best?' · השיא שלך כאן: '+best+'%':'');
+  document.body.className='t-'+(sel.t==='all'?'cpr':sel.t);
+  $('ttl').textContent=sel.p?DATA.p.find(function(x){return x.id===sel.p}).title:(sel.t==='all'?'כל החומר':TOP[sel.t]);
+}
+function render(){chips()}
+function start(list){
+  var qs=list||shuffle(pool().slice());
+  if(!list&&sel.n&&qs.length>sel.n)qs=qs.slice(0,sel.n);
+  qs=qs.map(function(q){var o=q.a.map(function(t,i){return{t:t,ok:i===q.c}});return{src:q,opts:shuffle(o)}});
+  state={qs:qs,i:0,right:0,log:[]};
+  $('setup').hidden=true;$('done').hidden=true;$('play').hidden=false;show();
+}
+function show(){
+  var s=state,item=s.qs[s.i],q=item.src,pp=DATA.p.find(function(x){return x.id===q.p});
+  $('pos').textContent='שאלה '+(s.i+1)+' מתוך '+s.qs.length;$('sc').textContent=s.right+' נכונות';
+  $('prog').style.width=(s.i/s.qs.length*100)+'%';
+  $('qsrc').textContent=TOP[q.t]+' · '+(pp?pp.title:'');
+  $('qtext').textContent=q.q;$('exp').innerHTML='';$('nextrow').hidden=true;
+  var L='אבגד';
+  $('opts').innerHTML=item.opts.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o.t)+'</span></button>'}).join('');
+  [].forEach.call($('opts').children,function(b){b.onclick=function(){answer(+b.dataset.i)}});
+  scrollTo({top:$('play').offsetTop-10,behavior:'smooth'});
+}
+function answer(i){
+  var s=state,item=s.qs[s.i],ok=item.opts[i].ok;
+  [].forEach.call($('opts').children,function(b,j){b.disabled=true;if(item.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  if(ok)s.right++;
+  s.log.push({q:item.src,ok:ok,pick:item.opts[i].t,right:item.opts.find(function(o){return o.ok}).t});
+  var praise=['נכון!','בדיוק!','יפה מאוד!','מעולה!','צדקת!'],oops=['לא בדיוק.','כמעט.','לא נורא, ממשיכות.'];
+  $('exp').innerHTML='<div class="exp"><b>'+(ok?praise[s.i%praise.length]:oops[s.i%oops.length])+'</b>'+esc(item.src.e)+'</div>';
+  $('sc').textContent=s.right+' נכונות';$('nextrow').hidden=false;
+  $('next').textContent=s.i===s.qs.length-1?'לתוצאה ←':'לשאלה הבאה ←';$('next').focus();
+}
+function finish(){
+  var s=state,n=s.log.length||1,p=Math.round(s.right/n*100);
+  $('play').hidden=true;$('done').hidden=false;
+  $('pct').textContent=p+'%';$('sum').textContent='ענית נכון על '+s.right+' מתוך '+s.log.length+' שאלות.';
+  var b=store(key());if(s.log.length>=5&&(!b||p>b)){store(key(),p);b=p}
+  $('bestline').textContent=b?'השיא שלך במאגר הזה: '+b+'%':'';
+  var w=s.log.filter(function(x){return !x.ok});$('wrongs').hidden=!w.length;
+  $('rev').innerHTML=s.log.map(function(x){return '<div class="item"><b>'+esc(x.q.q)+'</b>'+(x.ok?'<span class="ok">✓ '+esc(x.right)+'</span>':'<span class="no">✗ '+esc(x.pick)+'</span><br><span class="ok">✓ '+esc(x.right)+'</span>')+'<div style="color:var(--mute);margin-top:4px">'+esc(x.q.e)+'</div></div>'}).join('');
+  scrollTo({top:0,behavior:'smooth'});
+}
+$('start').onclick=function(){start()};
+$('next').onclick=function(){if(state.i<state.qs.length-1){state.i++;show()}else finish()};
+$('quit').onclick=finish;
+$('again').onclick=function(){start()};
+$('back').onclick=function(){$('done').hidden=true;$('setup').hidden=false;render()};
+$('wrongs').onclick=function(){start(shuffle(state.log.filter(function(x){return !x.ok}).map(function(x){return x.q})))};
+var u=new URLSearchParams(location.search);
+fetch('questions.json?v=1').then(function(r){return r.json()}).then(function(d){
+  DATA=d;
+  if(u.get('t')&&TOP[u.get('t')])sel.t=u.get('t');
+  if(u.get('p')){var pp=d.p.find(function(x){return x.id===u.get('p')});if(pp){sel.p=pp.id;sel.t=pp.t;sel.n=0}}
+  render();
+});
+})();
+</script>
+</body></html>
