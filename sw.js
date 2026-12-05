@@ -1,5 +1,5 @@
-const C='hovshot-v4';
-const CORE=['./','assets/h.css?v=4','assets/h.js?v=4','assets/icon-192.png','quiz/','quiz/questions.json?v=1','all/'];
+const C='hovshot-v5';
+const CORE=['./','assets/h.css?v=5','assets/h.js?v=5','assets/icon-192.png','quiz/','quiz/questions.json?v=1','all/'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
