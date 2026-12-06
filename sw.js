@@ -1,4 +1,4 @@
-const C='hovshot-v17';
+const C='hovshot-v18';
 const CORE=['./','assets/h.css?v=8','assets/h.js?v=8','assets/icon-192.png','quiz/','quiz/questions.json?v=9','all/'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
