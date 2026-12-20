@@ -27,6 +27,8 @@
 .t-trauma{--acc:var(--plum);--accInk:#fff}
 .t-routine{--acc:var(--mint);--accInk:#2b0e17}
 .t-anamnesis{--acc:var(--lilac);--accInk:#2b0e17}
+.t-chem{--acc:var(--butter);--accInk:#2b0e17}
+.t-mental{--acc:var(--blush);--accInk:#2b0e17}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
