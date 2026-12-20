@@ -25,13 +25,13 @@
 
 // Private aggregate page-open measurement. Never send quiz state or URL parameters.
 (function(){
-  if(location.protocol!=='https:'||location.hostname!=='hovshot.avihaydigital.com')return;
+  if(location.protocol!=='https:'||location.hostname!=='aviay138.github.io'||!location.pathname.startsWith('/hovshot/'))return;
   if(navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
-  var path=location.pathname;
+  var path=location.pathname.slice('/hovshot'.length);
   if(!/^\/(?:index\.html|(?:all|quiz|numbers|order)\/(?:index\.html)?|p\/s[1-5]_\d+\/(?:index\.html)?|t\/(?:anatomy|cpr|trauma|routine|anamnesis)\/(?:summary\/)?(?:index\.html)?)?$/.test(path))return;
   path=path.replace(/index\.html$/,'');
   var count=new URL('https://hovshot.goatcounter.com/count');
-  count.searchParams.set('p',path);
+  count.searchParams.set('p','/hovshot'+path);
   count.searchParams.set('rnd',String(Date.now()));
   fetch(count.href,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(function(){});
 })();
