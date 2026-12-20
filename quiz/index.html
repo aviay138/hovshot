@@ -63,7 +63,7 @@ select.sel{font:15px var(--sans);width:100%;padding:10px 12px;border:2px solid v
   <div class="row"><button class="btn dark" id="again" type="button">עוד סבב</button><button class="btn" id="wrongs" type="button">לתרגל רק את הטעויות</button><button class="btn" id="back" type="button">להגדרות</button></div>
   <div class="rev" id="rev"></div>
 </section>
-<p class="note">כל השאלות מבוססות רק על מצגות הקורס. התשובות מתערבבות בכל סבב.</p>
+<p class="note">התרגול מבוסס על מצגות הקורס ונועד ללמידה, לא להנחיה בשטח. שאלות נוהל שנמצאו בהן פערים הוצאו עד לאימות. התשובות מתערבבות בכל סבב.</p>
 </main>
 <script>
 (function(){
@@ -137,7 +137,7 @@ $('again').onclick=function(){start()};
 $('back').onclick=function(){$('done').hidden=true;$('setup').hidden=false;render()};
 $('wrongs').onclick=function(){start(shuffle(state.log.filter(function(x){return !x.ok}).map(function(x){return x.q})))};
 var u=new URLSearchParams(location.search);
-fetch('questions.json?v=10').then(function(r){return r.json()}).then(function(d){
+fetch('questions.json?v=11').then(function(r){return r.json()}).then(function(d){
   DATA=d;
   if(u.get('t')&&TOP[u.get('t')])sel.t=u.get('t');
   if(u.get('p')){var pp=d.p.find(function(x){return x.id===u.get('p')});if(pp){sel.p=pp.id;sel.t=pp.t;sel.n=0}}
