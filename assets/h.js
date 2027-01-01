@@ -25,6 +25,7 @@
 
 // Private aggregate page-open measurement. Never send quiz state or URL parameters.
 (function(){
+  if(location.hostname==='aviay138.github.io'){if(/[?&]gc_off=1/.test(location.search))document.cookie='gc_off=1;path=/;domain=aviay138.github.io;max-age=315360000;samesite=lax';if(/(^|;\s*)gc_off=1/.test(document.cookie))return;}
   if(location.protocol!=='https:'||location.hostname!=='aviay138.github.io'||!location.pathname.startsWith('/hovshot/'))return;
   if(navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
   var path=location.pathname.slice('/hovshot'.length);
