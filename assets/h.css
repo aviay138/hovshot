@@ -13,7 +13,7 @@
 /* חובשות — חדר לימוד. Blush paper, cherry ink, sticker energy. */
 :root{color-scheme:light;
   --paper:#fff3f0;--card:#fffaf8;--ink:#2b0e17;--mute:#7d5763;--soft:#ffe3e3;--rule:#2b0e17;
-  --cherry:#e3243f;--rose:#ff8fa6;--blush:#ffd3dc;--mint:#9fdcc2;--butter:#ffd86b;--lilac:#c9b8ff;--plum:#9b1638;
+  --cherry:#cf1b36;--rose:#ff8fa6;--blush:#ffd3dc;--mint:#9fdcc2;--butter:#ffd86b;--lilac:#c9b8ff;--plum:#9b1638;
   --acc:var(--cherry);--accInk:#fff;
   --display:"Karantina","Rubik",system-ui,sans-serif;
   --sans:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif;
@@ -92,7 +92,7 @@ a{color:inherit}
 .big{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:var(--r);padding:20px;background:var(--ink);color:var(--paper);transition:transform .15s,box-shadow .15s}
 .big:hover,.big:focus-visible{transform:translate(4px,-4px);box-shadow:-8px 8px 0 var(--cherry)}
 .big b{display:block;font-family:var(--display);font-size:52px;line-height:.9;font-weight:700}
-.big span{font-size:15px;opacity:.8}
+.big span{font-size:15px;opacity:.95}
 .big.pink{background:var(--cherry);color:#fff}
 .big.pink:hover{box-shadow:-8px 8px 0 var(--ink)}
 
